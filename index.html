@@ -85,7 +85,7 @@
   .hero .tagline .lilas{color:var(--lilas)}
 
   /* ---------- SECTIONS ---------- */
-  section{padding:44px 0 6px}
+  section{padding:44px 0 6px;scroll-margin-top:70px}
   .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
   .sec-head h2{
     font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.05em;
@@ -713,7 +713,14 @@
 <main class="wrap">
 
   <!-- ============ SESSÃO DOS HAMBÚRGUERES ============ -->
-  <section id="hamburgueres" aria-labelledby="tit-hamburgueres">
+  <nav aria-label="Ir direto para" style="position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;padding:10px;background:rgba(10,6,20,.96);border-bottom:2px solid #a855f7">
+<a href="#hamburgueres" style="text-align:center;background:#7c3aed;color:#fff;font-weight:900;text-decoration:none;padding:14px 4px;border-radius:14px;font-size:16px">🍔 LANCHES</a>
+<a href="#bebidas" style="text-align:center;background:#7c3aed;color:#fff;font-weight:900;text-decoration:none;padding:14px 4px;border-radius:14px;font-size:16px">🥤 BEBIDAS</a>
+<a href="#petiscos" style="text-align:center;background:#f97316;color:#fff;font-weight:900;text-decoration:none;padding:14px 4px;border-radius:14px;font-size:16px">🍟 PETISCOS</a>
+<button type="button" onclick="alert('🔒 PASTÉIS em breve! Ainda não disponibilizamos, mas já já chega no Modo Fome.')" style="text-align:center;background:#2a2438;color:#c9a7ff;font-weight:900;padding:14px 4px;border-radius:14px;font-size:16px;border:2px dashed #7c3aed">🥟 PASTÉIS 🔒</button>
+<button type="button" onclick="alert('🔒 CACHORRO-QUENTE em breve! Ainda não disponibilizamos, mas já já chega no Modo Fome.')" style="text-align:center;background:#2a2438;color:#c9a7ff;font-weight:900;padding:14px 4px;border-radius:14px;font-size:15px;border:2px dashed #7c3aed">🌭 CACHORRO-QUENTE 🔒</button>
+</nav>
+<section id="hamburgueres" aria-labelledby="tit-hamburgueres">
     <div class="sec-head">
       <h2 id="tit-hamburgueres">Sessão dos <span class="lilas">hambúrgueres</span></h2>
       <span class="tag">Os cargos chefes liberados</span>
@@ -1209,8 +1216,8 @@
     WhatsApp: <a class="whats-numero" href="https://wa.me/5538998643291" target="_blank" rel="noopener">(38) 99864-3291</a>
   </footer>
 
-<section style="padding:20px 16px">
-<h2 style="text-align:center;color:#f97316">PORÇÕES DE BATATA FRITA</h2>
+<section id="petiscos" style="padding:20px 16px">
+<h2 style="text-align:center;color:#f97316">🍟 PETISCOS — PORÇÕES DE BATATA FRITA</h2>
 <p style="text-align:center">Item separado, pede sozinha ou com teu lanche</p>
 <div style="display:grid;gap:16px;max-width:640px;margin:auto">
 <article style="background:#111;border:2px solid #f97316;border-radius:24px;overflow:hidden;text-align:center">
