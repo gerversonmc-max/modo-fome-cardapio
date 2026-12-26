@@ -1649,5 +1649,27 @@
  },true);
 })();
 </script>
+<div id="contador-acessos" style="text-align:center;color:#c9a7ff;font-size:14px;padding:18px 10px 28px"></div>
+<script>
+(async()=>{
+ const U='https://ghuztbdlewabihvjpmlk.supabase.co',K='sb_publishable_LIj11cVWHTuf9d-hKIngFQ_fdgnjPAD';
+ const H={apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'};
+ try{
+  let r=await fetch(U+'/rest/v1/couriers?vehicle=eq.CONTADOR_CARDAPIO&select=*',{headers:H}); let rows=await r.json();
+  let row=rows&&rows[0];
+  if(!row){
+    r=await fetch(U+'/rest/v1/couriers',{method:'POST',headers:{...H,Prefer:'return=representation'},body:JSON.stringify({name:'Contador Cardapio Modo Fome',whatsapp:'00000000000',vehicle:'CONTADOR_CARDAPIO',neighborhood:'-',pix_key:'-',available_hours:'|ABERTURAS:0|ULTIMO:',status:'approved'})});
+    rows=await r.json(); row=rows&&rows[0];
+  }
+  if(row){
+    const m=String(row.available_hours||'').match(/ABERTURAS:(\d+)/); let n=m?Number(m[1]):0;
+    if(!sessionStorage.getItem('mf_acesso_contado')){ sessionStorage.setItem('mf_acesso_contado','1'); n++;
+      await fetch(U+'/rest/v1/couriers?id=eq.'+row.id,{method:'PATCH',headers:H,body:JSON.stringify({available_hours:'|ABERTURAS:'+n+'|ULTIMO:'+new Date().toISOString()})});
+    }
+    document.getElementById('contador-acessos').textContent='👀 Acessos ao cardápio: '+n;
+  }
+ }catch(e){}
+})();
+</script>
 </body>
 </html>
