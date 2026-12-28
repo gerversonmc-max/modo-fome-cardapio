@@ -1644,7 +1644,7 @@
  });
  function checar(){
    var palavra=atual.map(function(n){return letras[n];}).join('');
-   if(palavra===alvo){msg.textContent='🔓 Criptéx aberto! Liberando teu pedido…';setTimeout(function(){modal.style.display='none';if(botaoOriginal){botaoOriginal.dataset.cryptexAberto='1';botaoOriginal.click();}},700);}
+   if(palavra===alvo){msg.textContent='🔓 Criptéx aberto! Liberando teu pedido…';msg.innerHTML='🔓 Criptéx aberto!<br><a href="https://wa.me/5538998643291?text='+encodeURIComponent('Oi! Quero pedir o X-CLONE (R$ 26,87). Abri o criptéx CLONE no cardápio!')+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;background:#22c55e;color:#fff;padding:16px 28px;border-radius:999px;font-size:20px;text-decoration:none">💬 Conversar no WhatsApp</a>';}
    else msg.textContent='';
  }
  document.getElementById('cryptex-fechar').onclick=function(){modal.style.display='none';};
