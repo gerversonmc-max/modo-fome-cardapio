@@ -1669,11 +1669,17 @@
     rows=await r.json(); row=rows&&rows[0];
   }
   if(row){
-    const m=String(row.available_hours||'').match(/ABERTURAS:(\d+)/); let n=m?Number(m[1]):0;
-    if(!sessionStorage.getItem('mf_acesso_contado')){ sessionStorage.setItem('mf_acesso_contado','1'); n++;
-      await fetch(U+'/rest/v1/couriers?id=eq.'+row.id,{method:'PATCH',headers:H,body:JSON.stringify({available_hours:'|ABERTURAS:'+n+'|ULTIMO:'+new Date().toISOString()})});
+    const raw=String(row.available_hours||'');
+    const m=raw.match(/ABERTURAS:(\d+)/); let n=m?Number(m[1]):0;
+    const dias={}; const dm=raw.match(/DIAS:([^|]*)/);
+    if(dm){dm[1].split(',').forEach(par=>{const [d,v]=par.split('='); if(d) dias[d]=Number(v)||0;});}
+    const hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'});
+    if(!sessionStorage.getItem('mf_acesso_contado_'+hoje)){ sessionStorage.setItem('mf_acesso_contado_'+hoje,'1'); n++; dias[hoje]=(dias[hoje]||0)+1;
+      const diasStr=Object.keys(dias).sort().slice(-60).map(d=>d+'='+dias[d]).join(',');
+      await fetch(U+'/rest/v1/couriers?id=eq.'+row.id,{method:'PATCH',headers:H,body:JSON.stringify({available_hours:'|ABERTURAS:'+n+'|DIAS:'+diasStr+'|ULTIMO:'+new Date().toISOString()})});
     }
-    document.getElementById('contador-acessos').textContent='👀 Acessos ao cardápio: '+n;
+    const ultimos=Object.keys(dias).sort().slice(-7).map(d=>{const [a,mes,dia]=d.split('-');return dia+'/'+mes+': '+(dias[d]||0);}).join(' • ');
+    document.getElementById('contador-acessos').innerHTML='👀 Acessos hoje ('+hoje.split('-').reverse().join('/')+'): '+(dias[hoje]||0)+' &nbsp;•&nbsp; Total: '+n+(ultimos?'<br><span style="font-size:12px;opacity:.85">Últimos dias — '+ultimos+'</span>':'');
   }
  }catch(e){}
 })();
